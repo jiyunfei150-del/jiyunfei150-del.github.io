@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html', 'scripts/**', '.github/workflows/**']
+    paths: ['index.html', 'jiangdong-atlas/**', 'scripts/**', '.github/workflows/**']
 
 permissions:
   contents: write
@@ -75,6 +75,9 @@ jobs:
           mkdir -p _site/data
           cp index.html _site/
           cp data/index.enc.json _site/data/
+          mkdir -p _site/jiangdong-atlas/img
+          cp jiangdong-atlas/index.html _site/jiangdong-atlas/
+          cp jiangdong-atlas/img/{aroma1,aroma2,skin2,skin3,skin3b,wingtop,winglow}.webp _site/jiangdong-atlas/img/
 
       - if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/configure-pages@v6
